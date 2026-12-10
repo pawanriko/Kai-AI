@@ -1,7 +1,7 @@
 # KAI v2 — my personal AI assistant (Django + React)
 
 [![Live](https://img.shields.io/badge/live-kai--ai--02i0.onrender.com-2ea44f)](https://kai-ai-02i0.onrender.com)
-[![Tests](https://img.shields.io/badge/tests-219%20backend%20%C2%B7%20124%20frontend%20passing-2ea44f)](https://github.com/pawanriko/Kai-AI)
+[![Tests](https://img.shields.io/badge/tests-221%20backend%20%C2%B7%20124%20frontend%20passing-2ea44f)](https://github.com/pawanriko/Kai-AI)
 ![Top language](https://img.shields.io/github/languages/top/pawanriko/Kai-AI)
 ![Stars](https://img.shields.io/github/stars/pawanriko/Kai-AI?style=social)
 
@@ -49,7 +49,7 @@ kai-v2/
 │   ├── views.py              the API endpoints
 │   ├── urls.py               /api/ route table
 │   ├── ratelimit.py          per-IP fixed-window rate limiting
-│   └── tests.py              219 backend tests, AI + tools mocked (no network)
+│   └── tests.py              221 backend tests, AI + tools mocked (no network)
 ├── docs/                     architecture + security/feature audits
 └── frontend/                 Vite + React
     └── src/
@@ -121,7 +121,7 @@ npm run dev
 Open http://localhost:5173 — the Vite dev server proxies `/api` calls to Django on :8000.
 
 First open asks you to create the owner account (or log in) — KAI is
-locked to everyone else. Tests: `python manage.py test` (219 backend
+locked to everyone else. Tests: `python manage.py test` (221 backend
 tests, no network needed) and `npm test` in `frontend/` (124 frontend tests for
 the API client's auth/CSRF/setup/memory behaviour). Production
 frontend build: `npm run build` in `frontend/`.
