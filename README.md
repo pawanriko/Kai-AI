@@ -1,9 +1,18 @@
-# KAI v2 — my personal AI assistant (Django + React)
+<h1 align="center">🤖 KAI v2 — My Personal AI Assistant</h1>
 
-[![Live](https://img.shields.io/badge/live-kai--ai--02i0.onrender.com-2ea44f)](https://kai-ai-02i0.onrender.com)
-[![Tests](https://img.shields.io/badge/tests-221%20backend%20%C2%B7%20124%20frontend%20passing-2ea44f)](https://github.com/pawanriko/Kai-AI)
-![Top language](https://img.shields.io/github/languages/top/pawanriko/Kai-AI)
-![Stars](https://img.shields.io/github/stars/pawanriko/Kai-AI?style=social)
+<p align="center"><b>Chat, memory, agent & coding modes</b> — a full-stack personal AI assistant (Django + React).</p>
+
+<p align="center">
+  <a href="https://kai-ai-02i0.onrender.com"><img src="https://img.shields.io/badge/Live%20Demo-2ea44f?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo"></a>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django">
+  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React">
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Tests-221%20backend%20%C2%B7%20124%20frontend%20passing-2ea44f?style=for-the-badge" alt="Tests passing">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License"></a>
+</p>
+
+<img src="screenshots/live.jpg" alt="Kai-AI live app login screen" width="100%" />
 
 [![My Skills](https://skillicons.dev/icons?i=python,django,react,js,vite,sqlite,postgres,git,github)](https://skillicons.dev)
 
@@ -15,7 +24,21 @@ So I rebuilt it properly. v2 is a full-stack app:
 - A **React frontend** which is just the face — it sends JSON to Django and shows what comes back.
 - **Memory that actually lasts**: conversations and messages are database rows. After every exchange, KAI pulls out facts about me (my college, my projects, things like that) and saves them in a `Memory` table as *suggestions* — a fact only reaches future prompts after I confirm it in the Memory panel, and I can reject or forget facts there too.
 
-**Live:** [kai-ai-02i0.onrender.com](https://kai-ai-02i0.onrender.com) (Render free tier — it sleeps when idle, so the first open can take a moment).
+## Try it live
+
+<table>
+  <tr>
+    <td valign="top">
+
+**🌐 Live:** [kai-ai-02i0.onrender.com](https://kai-ai-02i0.onrender.com) (Render free tier — it sleeps when idle, so the first open can take a moment).
+
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/qr-live.png" alt="QR code to open the Kai-AI live demo" width="150" /><br/>
+      <sub><b>Scan to open<br/>on your phone</b></sub>
+    </td>
+  </tr>
+</table>
 
 ## How it fits together
 
