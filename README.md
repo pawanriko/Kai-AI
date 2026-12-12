@@ -18,6 +18,14 @@
   <a href="https://kai-ai-02i0.onrender.com">Live demo</a> · <a href="#quick-start-60-seconds">Quick start</a> · <a href="#how-it-fits-together">How it fits together</a> · <a href="#providers">Providers</a> · MIT
 </p>
 
+<p align="center">
+  <img src=".github/images/animated-header.svg" alt="KAI v2 animated banner" width="100%" />
+</p>
+
+<p align="center">
+  <img src=".github/images/typing.svg" alt="KAI v2 rotating taglines" width="620" />
+</p>
+
 <img src="screenshots/live.jpg" alt="Kai-AI live app login screen" width="100%" />
 
 <table>
@@ -84,6 +92,14 @@ So I rebuilt it properly. v2 is a full-stack app:
 </p>
 
 What happens when I send one message: React POSTs to `/api/chat/` → Django loads that conversation's history from the DB → puts together the message list the AI APIs expect → adds a system prompt carrying my stored facts → calls the provider → saves both messages → extracts any new facts → sends the reply back to React.
+
+<p align="center">
+  <img src=".github/images/workflow.svg" alt="KAI v2 animated workflow diagram" width="100%" />
+</p>
+
+<p align="center">
+  <img src=".github/images/demo.svg" alt="KAI v2 animated product demo" width="720" />
+</p>
 
 ## Project map
 
