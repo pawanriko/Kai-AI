@@ -76,15 +76,12 @@ So I rebuilt it properly. v2 is a full-stack app:
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    User([You in the browser]) --> React[React SPA]
-    React -->|POST /api/chat/ JSON| Django[Django API]
-    Django --> DB[(Postgres / SQLite<br/>conversations, messages, memories)]
-    Django --> Provider[AI provider<br/>Groq / OpenRouter / NVIDIA<br/>DeepSeek / Gemini]
-    Provider --> Django
-    Django -->|reply + saved messages| React
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/images/architecture-dark.svg" />
+    <img src=".github/images/architecture-light.svg" alt="Kai-AI architecture: browser chat, memory panel and agent/code modes connect to one assistant core (conversations in the database, facts saved as suggestions, five providers with fallback, agent step traces), served by Django with Postgres/SQLite and server-side API keys" width="880" />
+  </picture>
+</p>
 
 What happens when I send one message: React POSTs to `/api/chat/` → Django loads that conversation's history from the DB → puts together the message list the AI APIs expect → adds a system prompt carrying my stored facts → calls the provider → saves both messages → extracts any new facts → sends the reply back to React.
 
