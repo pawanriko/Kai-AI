@@ -10,9 +10,43 @@
   <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
   <img src="https://img.shields.io/badge/Tests-221%20backend%20%C2%B7%20124%20frontend%20passing-2ea44f?style=for-the-badge" alt="Tests passing">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com/pawanriko/Kai-AI/stargazers"><img src="https://img.shields.io/github/stars/pawanriko/Kai-AI?style=for-the-badge" alt="Stars"></a>
+  <a href="https://github.com/pawanriko/Kai-AI/forks"><img src="https://img.shields.io/github/forks/pawanriko/Kai-AI?style=for-the-badge" alt="Forks"></a>
+</p>
+
+<p align="center">
+  <a href="https://kai-ai-02i0.onrender.com">Live demo</a> · <a href="#quick-start-60-seconds">Quick start</a> · <a href="#how-it-fits-together">How it fits together</a> · <a href="#providers">Providers</a> · MIT
 </p>
 
 <img src="screenshots/live.jpg" alt="Kai-AI live app login screen" width="100%" />
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>🧠 Memory that lasts</b><br/><sub>Conversations in the database; facts KAI learns are saved as suggestions and only used after you confirm them in the Memory panel.</sub></td>
+    <td width="33%" valign="top"><b>🤖 Agent mode</b><br/><sub>Tools (calculator, datetime, weather) up to 6 steps — every step saved and shown under the reply.</sub></td>
+    <td width="33%" valign="top"><b>💻 Coding mode</b><br/><sub>Look → edit → run tests → fix, up to 14 steps, confined to one workspace folder. Command execution behind an operator kill-switch.</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>🔌 5 providers, one picker</b><br/><sub>Groq, OpenRouter, NVIDIA, DeepSeek, Gemini — keys stay in server-side <code>.env</code>, with quiet fallback when a provider fails.</sub></td>
+    <td valign="top"><b>🔒 Owner-locked</b><br/><sub>One owner account created via setup token; everyone else is locked out. API keys never reach the browser.</sub></td>
+    <td valign="top"><b>✅ Tested</b><br/><sub>221 backend tests + 124 frontend tests, no network needed.</sub></td>
+  </tr>
+</table>
+
+## Quick start (60 seconds)
+
+```powershell
+# terminal 1 — backend on :8000
+python -m venv .venv; .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env        # then put at least one provider key in .env
+python manage.py migrate; python manage.py runserver
+
+# terminal 2 — frontend on :5173 (proxies /api to Django)
+cd frontend; npm install; npm run dev
+```
+
+First open asks you to create the owner account. Details in [Run it locally](#run-it-locally).
 
 [![My Skills](https://skillicons.dev/icons?i=python,django,react,js,vite,sqlite,postgres,git,github)](https://skillicons.dev)
 
@@ -149,6 +183,9 @@ tests, no network needed) and `npm test` in `frontend/` (124 frontend tests for
 the API client's auth/CSRF/setup/memory behaviour). Production
 frontend build: `npm run build` in `frontend/`.
 
+<details>
+<summary><strong>Deploying to Render (step-by-step)</strong></summary>
+
 ## Deploying to Render
 
 The service is defined by `render.yaml` (build: install deps → build
@@ -177,6 +214,8 @@ matters:
 
 `KAI_CODING_ENABLED` must stay **unset** on Render: command
 execution only ever runs on my own machine (see Coding mode below).
+
+</details>
 
 ## Providers
 
