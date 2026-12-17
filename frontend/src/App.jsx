@@ -34,7 +34,10 @@ export default function App() {
   const [activeId, setActiveId] = useState(null)
   const [messages, setMessages] = useState([])
   const [providers, setProviders] = useState([])
-  const [model, setModel] = useState('groq::llama-3.3-70b-versatile')
+  // Initial model: Groq's production default. (Was
+  // groq::llama-3.3-70b-versatile until 2026-12-17 — Groq shut
+  // that ID down for free/developer tiers on 2026-08-16.)
+  const [model, setModel] = useState('groq::openai/gpt-oss-120b')
   const [agent, setAgent] = useState(false)
   const [coding, setCoding] = useState(false)
   // Phase 6: plan-then-execute + tool bundles. `pendingPlan` holds

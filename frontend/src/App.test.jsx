@@ -90,7 +90,7 @@ beforeEach(() => {
         provider: 'groq',
         label: 'Groq',
         configured: true,
-        models: [{ id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B' }],
+        models: [{ id: 'openai/gpt-oss-120b', label: 'GPT OSS 120B' }],
       },
     ],
   })
@@ -317,7 +317,7 @@ describe('App plan-then-execute flow (Phase 6)', () => {
     expect(requestPlan).toHaveBeenCalledWith(
       'Research Django 5.2',
       null,
-      'groq::llama-3.3-70b-versatile',
+      'groq::openai/gpt-oss-120b',
       null
     )
     expect(sendChat).not.toHaveBeenCalled()
@@ -333,7 +333,7 @@ describe('App plan-then-execute flow (Phase 6)', () => {
     expect(sendChat).toHaveBeenCalledWith(
       'Research Django 5.2',
       null,
-      'groq::llama-3.3-70b-versatile',
+      'groq::openai/gpt-oss-120b',
       true,
       false,
       false,
@@ -383,7 +383,7 @@ describe('App plan-then-execute flow (Phase 6)', () => {
     expect(sendChat).toHaveBeenCalledWith(
       'Research Django 5.2',
       null,
-      'groq::llama-3.3-70b-versatile',
+      'groq::openai/gpt-oss-120b',
       true,
       false,
       false,
