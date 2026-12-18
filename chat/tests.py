@@ -2634,6 +2634,34 @@ class AiStreamFailureTests(TestCase):
             "nvidia/nemotron-3-ultra-550b-a55b:free",
         )
 
+    def test_catalogue_has_glm_5_3_free_picker_only(self):
+        """GLM 5.3 (free) ADDED 2026-12-18: verified live on
+        OpenRouter's model page (Price: Free, 1M context,
+        tools + structured_outputs in the 2026-12-16 models
+        snapshot). Picker only — reasoning is always on at
+        max effort by default and the sole free provider's
+        availability is ~94%, so it must NOT become the
+        OpenRouter default or a router-policy pick, and the
+        paid z-ai/glm-5.3 must stay out. If the :free ID is
+        ever delisted, remove the line, do not swap IDs."""
+        from . import ai, router
+
+        ids = [
+            m["id"] for p in ai.catalog() for m in p["models"]
+        ]
+        self.assertIn("z-ai/glm-5.3:free", ids)
+        self.assertNotIn("z-ai/glm-5.3", ids)
+        self.assertEqual(
+            ai.default_model("openrouter"),
+            "nvidia/nemotron-3-ultra-550b-a55b:free",
+        )
+        policy_ids = [
+            model_id
+            for entries in router.POLICY.values()
+            for _provider, model_id in entries
+        ]
+        self.assertNotIn("z-ai/glm-5.3:free", policy_ids)
+
     def test_catalogue_has_ling_3_2_flash_free(self):
         """Free-model addition (2026-11-14): Ling 3.2 Flash was
         verified firsthand on OpenRouter's live models list with

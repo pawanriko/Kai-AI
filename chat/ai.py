@@ -80,6 +80,27 @@ PROVIDERS = {
             # below as a paid picker option, NOT a free one.
             ("baidu/ernie-5.5-flash-preview:free", "ERNIE 5.5 Flash (free)"),
             ("liquid/lfm-3-1.7b:free", "LFM 3 1.7B (free)"),
+            # GLM 5.3 (free) ADDED 2026-12-18: Z.ai's large
+            # reasoning model for software engineering /
+            # long-horizon agent work, 1M context, text-only.
+            # The :free route joined OpenRouter's free list
+            # ~2026-12-15; verified live on OpenRouter's own
+            # model page 2026-12-18 (Price: Free, sole
+            # provider Decart, ~49 tok/s, 94.42% availability
+            # over 3 days), and its 2026-12-16 /api/v1/models
+            # snapshot lists tools + structured_outputs, so
+            # the OpenAI-format adapter and agent mode work
+            # unchanged. PICKER ONLY — deliberately NOT a
+            # default and NOT in router.POLICY: reasoning is
+            # always on with effort defaulting to "max"
+            # (slow/verbose for routine chat) and the single
+            # free provider is less available than the
+            # current defaults. Free variants can be
+            # withdrawn; if the ID leaves the live list,
+            # remove the line, do not swap in the paid
+            # z-ai/glm-5.3 (paid additions need a separate
+            # decision).
+            ("z-ai/glm-5.3:free", "GLM 5.3 (free)"),
             # Free-model addition (2026-11-14): Ling 3.2 Flash,
             # Ant Group inclusionAI's 560B/25B-active MoE, hybrid
             # reasoning, 1M context. Newest model on OpenRouter's
