@@ -93,12 +93,23 @@ POLICY = {
         ("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free"),
     ],
     "coding": [
-        # 2026-11-21: was cohere/north-mini-code:free — OpenRouter
-        # delisted it, so the slot moves to the verified-live free
-        # reasoning model (reasoning suits debugging); Lightning
-        # stays as the fast fallback.
-        ("openrouter", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"),
+        # 2026-12-19: Lightning promoted above Nemotron 3 Nano
+        # Omni (free). Two independent availability checks
+        # (2026-12-18/19) report the Nano free endpoint at
+        # status -5 with ~71.67% 24h availability and 0% over
+        # a 30-minute window, while Lightning measured
+        # ~98.13% over the same period. The Nano ID is still
+        # listed free on OpenRouter (checked 2026-12-19), so
+        # it stays in the picker and as the coding fallback —
+        # auto-routing just must not reach for a crashing
+        # endpoint before a healthy one. If Nano's
+        # availability recovers for several days, the order
+        # can be revisited; if it is delisted, remove it.
         ("openrouter", "nvidia/nemotron-3.5-lightning:free"),
+        # 2026-11-21: was cohere/north-mini-code:free — OpenRouter
+        # delisted it, so the slot moved to this verified-live
+        # free reasoning model (reasoning suits debugging).
+        ("openrouter", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"),
     ],
     "research": [
         ("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free"),

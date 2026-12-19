@@ -2799,7 +2799,26 @@ class RouterTests(TestCase):
         )
         self.assertEqual(provider, "openrouter")
         self.assertEqual(
-            model, "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+            model, "nvidia/nemotron-3.5-lightning:free"
+        )
+
+    def test_coding_policy_demotes_crashing_nano_endpoint(self):
+        """2026-12-19: Nemotron 3 Nano Omni (free) measured
+        ~71.67% 24h availability (status -5, 0% over 30 min)
+        in two independent checks, while Nemotron 3.5
+        Lightning (free) measured ~98.13%. Coding fallback
+        order must be Lightning, then Nano — Nano stays
+        catalogued (still listed free) but auto-routing
+        reaches the healthy endpoint first."""
+        from .router import POLICY
+
+        coding_ids = [model for _, model in POLICY["coding"]]
+        self.assertEqual(
+            coding_ids,
+            [
+                "nvidia/nemotron-3.5-lightning:free",
+                "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+            ],
         )
 
     @mock.patch.dict("os.environ", {}, clear=True)
@@ -3301,5 +3320,5 @@ class UsageRecordingTests(LoggedInTestCase):
         self.assertEqual(reply, "ok")
         self.assertEqual(
             post.call_args[0][1]["model"],
-            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+            "nvidia/nemotron-3.5-lightning:free",
         )
